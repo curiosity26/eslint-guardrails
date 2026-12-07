@@ -1,0 +1,39 @@
+{
+	"name": "@curiosity26/eslint-plugin-require-assert-never",
+	"version": "0.1.0",
+	"description": "Require a switch on a union to end with a default case that calls assertNever",
+	"keywords": [
+		"eslint",
+		"eslintplugin",
+		"eslint-plugin",
+		"guardrails",
+		"typescript"
+	],
+	"license": "MIT",
+	"author": "curiosity26",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/curiosity26/eslint-guardrails.git",
+		"directory": "packages/eslint-plugin-require-assert-never"
+	},
+	"homepage": "https://github.com/curiosity26/eslint-guardrails/tree/main/packages/eslint-plugin-require-assert-never#readme",
+	"bugs": {
+		"url": "https://github.com/curiosity26/eslint-guardrails/issues"
+	},
+	"main": "index.js",
+	"files": [
+		"index.js",
+		"rule.js"
+	],
+	"engines": {
+		"node": ">=18.18.0"
+	},
+	"peerDependencies": {
+		"eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
+		"@typescript-eslint/parser": "^6.0.0 || ^7.0.0 || ^8.0.0",
+		"typescript": ">=4.8.4"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}

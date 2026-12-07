@@ -1,0 +1,39 @@
+{
+	"name": "@curiosity26/eslint-plugin-no-mock-own-modules",
+	"version": "0.1.0",
+	"description": "Disallow mocking modules the project owns",
+	"keywords": [
+		"eslint",
+		"eslintplugin",
+		"eslint-plugin",
+		"guardrails",
+		"testing",
+		"vitest",
+		"jest"
+	],
+	"license": "MIT",
+	"author": "curiosity26",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/curiosity26/eslint-guardrails.git",
+		"directory": "packages/eslint-plugin-no-mock-own-modules"
+	},
+	"homepage": "https://github.com/curiosity26/eslint-guardrails/tree/main/packages/eslint-plugin-no-mock-own-modules#readme",
+	"bugs": {
+		"url": "https://github.com/curiosity26/eslint-guardrails/issues"
+	},
+	"main": "index.js",
+	"files": [
+		"index.js",
+		"rule.js"
+	],
+	"engines": {
+		"node": ">=18.18.0"
+	},
+	"peerDependencies": {
+		"eslint": "^8.57.0 || ^9.0.0 || ^10.0.0"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}

@@ -1,0 +1,37 @@
+{
+	"name": "@curiosity26/eslint-plugin-max-component-hooks",
+	"version": "0.1.0",
+	"description": "Limit how many state hooks and effects one component holds before the logic moves into a custom hook",
+	"keywords": [
+		"eslint",
+		"eslintplugin",
+		"eslint-plugin",
+		"guardrails",
+		"react"
+	],
+	"license": "MIT",
+	"author": "curiosity26",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/curiosity26/eslint-guardrails.git",
+		"directory": "packages/eslint-plugin-max-component-hooks"
+	},
+	"homepage": "https://github.com/curiosity26/eslint-guardrails/tree/main/packages/eslint-plugin-max-component-hooks#readme",
+	"bugs": {
+		"url": "https://github.com/curiosity26/eslint-guardrails/issues"
+	},
+	"main": "index.js",
+	"files": [
+		"index.js",
+		"rule.js"
+	],
+	"engines": {
+		"node": ">=18.18.0"
+	},
+	"peerDependencies": {
+		"eslint": "^8.57.0 || ^9.0.0 || ^10.0.0"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"name": "eslint-guardrails",
+	"private": true,
+	"description": "Single-rule ESLint plugins that enforce the ts-agent-guardrails code style guide",
+	"license": "MIT",
+	"workspaces": [
+		"packages/*"
+	],
+	"scripts": {
+		"test": "node --test packages/*/rule.test.js test-kit/*.test.js",
+		"changeset": "changeset",
+		"version-packages": "changeset version",
+		"release": "changeset publish"
+	},
+	"devDependencies": {
+		"@changesets/cli": "^2.27.0",
+		"@typescript-eslint/parser": "^8.0.0",
+		"eslint": "^9.0.0",
+		"typescript": "^5.5.0"
+	},
+	"engines": {
+		"node": ">=20"
+	}
+}

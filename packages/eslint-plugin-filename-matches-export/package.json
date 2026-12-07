@@ -1,0 +1,43 @@
+{
+	"name": "@curiosity26/eslint-plugin-filename-matches-export",
+	"version": "0.1.0",
+	"description": "Require a file to be named after the one thing it exports",
+	"keywords": [
+		"eslint",
+		"eslintplugin",
+		"eslint-plugin",
+		"guardrails",
+		"typescript"
+	],
+	"license": "MIT",
+	"author": "curiosity26",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/curiosity26/eslint-guardrails.git",
+		"directory": "packages/eslint-plugin-filename-matches-export"
+	},
+	"homepage": "https://github.com/curiosity26/eslint-guardrails/tree/main/packages/eslint-plugin-filename-matches-export#readme",
+	"bugs": {
+		"url": "https://github.com/curiosity26/eslint-guardrails/issues"
+	},
+	"main": "index.js",
+	"files": [
+		"index.js",
+		"rule.js"
+	],
+	"engines": {
+		"node": ">=18.18.0"
+	},
+	"peerDependencies": {
+		"eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
+		"@typescript-eslint/parser": "^6.0.0 || ^7.0.0 || ^8.0.0"
+	},
+	"peerDependenciesMeta": {
+		"@typescript-eslint/parser": {
+			"optional": true
+		}
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}

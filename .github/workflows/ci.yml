@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Test (ESLint ${{ matrix.eslint }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        eslint: [8, 9, 10]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Use ESLint ${{ matrix.eslint }}
+        env:
+          ESLINT_MAJOR: ${{ matrix.eslint }}
+        run: |
+          npm install --no-save --no-audit --no-fund --legacy-peer-deps "eslint@^$ESLINT_MAJOR"
+          npx eslint --version
+
+      - name: Run the tests
+        env:
+          # Fail, rather than skip, if the TypeScript parser is missing.
+          REQUIRE_TS_PARSER: 1
+        run: npm test
+
+  # The one check that branch protection requires, so the matrix can change
+  # without editing the protection rules.
+  ci-passed:
+    name: CI passed
+    if: always()
+    needs: [test]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check that every job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Job results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done
