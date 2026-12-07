@@ -86,13 +86,9 @@ Versions are managed with [Changesets](https://github.com/changesets/changesets)
 
 ## Status
 
-Verified by running the tests against ESLint 10:
+CI runs every test against ESLint 8, 9 and 10 on each push, with `@typescript-eslint/parser` installed and no tests skipped. That covers all nine rules, including the typed mode of `require-assert-never`, and a real ESLint run that loads each plugin's recommended flat config.
 
-- `max-component-hooks`, `no-effect-fetch`, `no-module-state` and `no-mock-own-modules`, in full;
-- the JavaScript cases of `filename-matches-export` and `hook-naming`, and the untyped mode of `require-assert-never`;
-- every plugin loads in a real ESLint run with its recommended flat config.
-
-**Not yet run anywhere**: every test that needs `@typescript-eslint/parser`. That covers all of `unknown-only-in-guards` and `props-type-naming`, the typed mode of `require-assert-never`, and the TypeScript cases of the others. They were written without access to the parser, so their first run is in CI. ESLint 8 and 9 are also first exercised in CI, and nothing has been published to npm.
+**Not tested**: the `recommended-legacy` configs in a real `.eslintrc` project, and the Release workflow. Nothing has been published to npm yet.
 
 ## License
 
