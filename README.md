@@ -92,7 +92,7 @@ The repo's `.npmrc` sends the `@curiosity26` scope to the public npm registry, o
 
 CI runs every test against ESLint 8, 9 and 10 on each push, with `@typescript-eslint/parser` installed and no tests skipped. That covers all nine rules, including the typed mode of `require-assert-never`, and a real ESLint run that loads each plugin's recommended flat config.
 
-**Not tested**: the `recommended-legacy` configs in a real `.eslintrc` project, and the Release workflow's trusted publishing. Nothing has been published to npm yet.
+**Not tested**: the `recommended-legacy` configs in a real `.eslintrc` project, and a publish through the Release workflow's trusted publishing. Version 0.1.0 of every package was published by hand.
 
 ## License
 
