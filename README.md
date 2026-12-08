@@ -82,13 +82,17 @@ Versions are managed with [Changesets](https://github.com/changesets/changesets)
 
 1. In a pull request that changes a package, run `npm run changeset`, pick the packages it affects, and say whether each change is a patch, minor or major.
 2. To cut releases, run `npm run version-packages`. It bumps only the affected packages and writes their changelogs. Commit the result.
-3. Run the **Release** workflow from the Actions tab. It publishes every package whose version isn't on npm yet. It needs an `NPM_TOKEN` repository secret that can publish to the `@curiosity26` scope.
+3. Push to `main`. The **Release** workflow publishes every package whose version isn't on npm yet, with provenance, and pushes a tag for each. Pushes with no new versions publish nothing. It can also be run by hand from the Actions tab.
+
+The workflow uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers), so there is no npm token in the repo. Each package needs a trusted publisher on npmjs.com (package → Settings → Trusted publishing → GitHub Actions) with owner `curiosity26`, repository `eslint-guardrails` and workflow `release.yml`. A trusted publisher can only be added to a package that already exists, so a new package's first version is published by hand (`npm login`, then `npm publish -w <package name>`).
+
+The repo's `.npmrc` sends the `@curiosity26` scope to the public npm registry, overriding any user-level setting that points it elsewhere.
 
 ## Status
 
 CI runs every test against ESLint 8, 9 and 10 on each push, with `@typescript-eslint/parser` installed and no tests skipped. That covers all nine rules, including the typed mode of `require-assert-never`, and a real ESLint run that loads each plugin's recommended flat config.
 
-**Not tested**: the `recommended-legacy` configs in a real `.eslintrc` project, and the Release workflow. Nothing has been published to npm yet.
+**Not tested**: the `recommended-legacy` configs in a real `.eslintrc` project, and a publish through the Release workflow's trusted publishing. Version 0.1.0 of every package was published by hand.
 
 ## License
 
